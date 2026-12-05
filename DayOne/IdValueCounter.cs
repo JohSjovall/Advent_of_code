@@ -12,9 +12,9 @@ public class IdValueCounter
         int sum = 0;
         foreach (var kvp in ThreeMosetUsedIds())
         {
-            sum += kvp.Key;
+            sum += kvp.Value;
         }
-        Console.WriteLine($"Sum of counts for three most used IDs: {sum}");
+        Console.WriteLine($"Sum of id for three most used IDs: {sum}");
     }
 
     private static void PrintThreeMosetUsedIds()
