@@ -7,19 +7,39 @@ public class IdValueCounter
     public static void Main(string[] args)
     {
         ReadInputs();
-        PrintThreeMosetUsedIds();
-
-        long multiply = 1;
-        foreach (var kvp in ThreeMosetUsedIds())
-        {
-            multiply = multiply * kvp.Key;
-        }
-        Console.WriteLine($"Multiply of three most used IDs: {multiply}");
+        Console.WriteLine("Day One Challenge\n");
+        PrintThreeMostCommonIds();
+        MultiplyIDs(ThreeMostCommonIds());
+        Console.WriteLine("");
+        PrintThreeLeastCommonIds();
+        MultiplyIDs(ThreeLeastCommonIds());
+        Console.WriteLine("");
     }
 
-    private static void PrintThreeMosetUsedIds()
+    private static void MultiplyIDs(Dictionary<int, int> values)
     {
-        foreach (var kvp in ThreeMosetUsedIds())
+        long multiply = 1;
+        foreach (var item in values)
+        {
+            multiply = multiply * item.Key;
+        }
+        Console.WriteLine($"Multiply of IDs: {multiply}");
+    }
+
+    private static void PrintThreeMostCommonIds()
+    {
+        Console.WriteLine("Three most common IDs:");
+        foreach (var kvp in ThreeMostCommonIds())
+        {
+            Console.WriteLine($"ID: {kvp.Key}, Count: {kvp.Value}");
+        }
+        
+    }
+
+    private static void PrintThreeLeastCommonIds()
+    {
+        Console.WriteLine("Three least common IDs:");
+        foreach (var kvp in ThreeLeastCommonIds())
         {
             Console.WriteLine($"ID: {kvp.Key}, Count: {kvp.Value}");
         }
@@ -32,19 +52,19 @@ public class IdValueCounter
         try
         {
             StreamReader reader = new StreamReader(fullPath);
-            String readetId = reader.ReadLine();
-            while (readetId != null)
+            String? readetLine = reader.ReadLine();
+            while (readetLine != null)
             {
-                int id = ConvertIdValues(readetId.Trim());
+                int id = ConvertIdValues(readetLine.Trim());
                 if (id != -1)
                 {
                     CountIdValue(id);
                 }
                 else
                 {
-                    ExceptionDispatchInfo.Capture(new FormatException($"Invalid ID value: {readetId.Trim()}")).Throw();
+                    ExceptionDispatchInfo.Capture(new FormatException($"Invalid ID value: {readetLine.Trim()}")).Throw();
                 }
-                readetId = reader.ReadLine();
+                readetLine = reader.ReadLine();
             }
         }
         catch (FileNotFoundException)
@@ -96,8 +116,13 @@ public class IdValueCounter
         }
     }
 
-    private static Dictionary<int, int> ThreeMosetUsedIds()
+    private static Dictionary<int, int> ThreeMostCommonIds()
     {
         return idCounter.OrderByDescending(kvp => kvp.Value).Take(3).ToDictionary(kvp => kvp.Key, kvp => kvp.Value);
+    }
+
+    private static Dictionary<int, int> ThreeLeastCommonIds()
+    {
+        return idCounter.OrderBy(kvp => kvp.Value).Take(3).ToDictionary(kvp => kvp.Key, kvp => kvp.Value);
     }
 }
