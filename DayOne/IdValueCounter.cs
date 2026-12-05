@@ -9,12 +9,12 @@ public class IdValueCounter
         ReadInputs();
         PrintThreeMosetUsedIds();
 
-        int sum = 0;
+        long multiply = 1;
         foreach (var kvp in ThreeMosetUsedIds())
         {
-            sum += kvp.Value;
+            multiply = multiply * kvp.Key;
         }
-        Console.WriteLine($"Sum of id for three most used IDs: {sum}");
+        Console.WriteLine($"Multiply of three most used IDs: {multiply}");
     }
 
     private static void PrintThreeMosetUsedIds()
