@@ -102,8 +102,7 @@ public class IdValueCounter
         }
         catch (FormatException)
         {
-            Console.WriteLine($"Unable to parse '{id}'");
-            return -1; // or any other default value indicating failure
+            throw new FormatException($"Invalid ID value: {id}");
         }
     }
 
