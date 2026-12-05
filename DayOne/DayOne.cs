@@ -1,6 +1,6 @@
 ﻿using System.Runtime.ExceptionServices;
 
-public class IdValueCounter
+public class DayOne
 {
     private static Dictionary<int, int> idCounter = new Dictionary<int, int>();
 
